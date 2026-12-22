@@ -7,7 +7,9 @@ from app_model.session import require_login
 st.set_page_config(page_title="Data", layout="wide")
 require_login()
 
-st.title("Data")
+st.title("Earthquake Records")
+st.write("Search, sort and explore earthquake records.")
+st.divider()
 conn = connect_database()
 
 try:
@@ -17,6 +19,7 @@ except Exception:          # the records table does not exist yet
     st.stop()
 
 # search
+st.subheader("Search Records")
 left, right = st.columns([1, 2])
 search_column = left.selectbox("Search in column", get_columns(conn))
 search_text = right.text_input("Contains")
@@ -24,10 +27,13 @@ if search_text:
     df = search_records(conn, search_column, search_text)
 
 # sort
+st.subheader("Sort Records")
 sort_column = st.selectbox("Sort by", df.columns)
 largest_first = st.checkbox("Largest first", value=True)
 df = df.sort_values(sort_column, ascending=not largest_first)
 
-st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
-st.dataframe(df, hide_index=True)
+st.divider()
+st.subheader("Earthquake Data")
+st.caption(f"Showing {len(df)} of {count_records(conn)} records")
+st.dataframe(df, hide_index=True, use_container_width=True)
 conn.close()

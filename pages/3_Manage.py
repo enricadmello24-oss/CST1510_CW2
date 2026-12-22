@@ -8,7 +8,10 @@ from app_model.session import require_login
 st.set_page_config(page_title="Manage", layout="wide")
 require_login()
 
-st.title("Manage the data")
+st.title("Manage Earthquake Records")
+st.write("Add, edit or delete earthquake records.")
+st.divider()
+
 conn = connect_database()
 
 df = get_all_records(conn)
@@ -23,6 +26,8 @@ add_tab, edit_tab, delete_tab = st.tabs(["Add a row", "Edit a value", "Delete a 
 
 with add_tab:
     with st.form("add_form"):
+        st.subheader("Add a New Record")
+        st.write("Enter the earthquake details below")
         values = {}
         for column in columns:
             if is_number[column]:
@@ -34,8 +39,11 @@ with add_tab:
             st.success("Row added.")
 
 with edit_tab:
-    row_id = st.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
-    column = st.selectbox("Column to change", columns, key="edit_col")
+    st.subheader("Edit an Existing Record")
+    st.write("Choose a row ID and the value you want to update")
+    left, right = st.columns(2)
+    row_id = left.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
+    column = right.selectbox("Column to change", columns, key="edit_col")
     if is_number[column]:
         new_value = st.number_input("New value", value=0.0, key="edit_number")
     else:
@@ -47,8 +55,10 @@ with edit_tab:
             st.error("No row has that id.")
 
 with delete_tab:
+    st.subheader("Delete a Record")
+    st.write("Select the record you want to permanently delete.")
     delete_id = st.number_input("row_id of the row to delete", min_value=1, step=1, key="delete_id")
-    sure = st.checkbox("Yes, delete it for good")
+    sure = st.checkbox("Yes, delete it")
     if st.button("Delete row", disabled=not sure):
         if delete_record(conn, int(delete_id)):
             st.success("Deleted.")

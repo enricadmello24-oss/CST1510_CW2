@@ -5,28 +5,45 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
-st.set_page_config(page_title="CST1510 Data App", layout="wide")
+st.set_page_config(page_title="Earthquake Data Explorer", layout="wide")
 init_session()
 
 conn = connect_database()
 create_user_table(conn)
 
-st.title("CST1510 Data App")
+st.title("Earthquake Data Explorer")
+st.write("Explore earthquake records, view data visualisations and ask AI questions about earthquake patterns")
+st.divider()
 
 if st.session_state["logged_in"]:
+    st.subheader("Welcome back to Earthquake Data Explorer!")
     st.success(f"You are logged in as {st.session_state['username']}.")
-    st.write("Use the menu on the left: **Data**, **Dashboard**, **Manage** and **Ask AI**.")
+    st.write("Use the navigation menu on the left to explore the different features such as **Data**, **Dashboard**, **Manage** and **Ask AI**")
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.info("**Data**\n\nView and search earthquake records")
+    with col2:
+        st.info("**Dashboard**\n\nExplore earthquake charts and statistics")
+    with col3:
+        st.info("**Manage**\n\nAdd, edit and delete earthquake records")
+    with col4:
+        st.info("**Ask AI**\n\nAsk questions about earthquake data")
+
+    st.divider()
+
     if st.button("Log out"):
         log_out()
         st.rerun()
 else:
+    st.subheader("Get Started")
+    st.write("Log in to your account or register as a new user")
     login_tab, register_tab = st.tabs(["Log in", "Register"])
 
     with login_tab:
         with st.form("login_form"):
             username = st.text_input("Username")
             password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Log in")
+            submitted = st.form_submit_button("Log in", use_container_width=True)
         if submitted:
             ok, message = login_user(conn, username, password)
             if ok:
@@ -37,11 +54,12 @@ else:
                 st.error(message)
 
     with register_tab:
+        st.write("Create an account to access the application")
         with st.form("register_form"):
             new_name = st.text_input("Choose a username")
             new_password = st.text_input("Choose a password (8+ characters)", type="password")
             confirm = st.text_input("Confirm password", type="password")
-            registered = st.form_submit_button("Register")
+            registered = st.form_submit_button("Create account", use_container_width=True)
         if registered:
             if new_password != confirm:
                 st.error("The two passwords do not match.")

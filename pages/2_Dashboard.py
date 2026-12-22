@@ -7,7 +7,10 @@ from app_model.session import require_login
 st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
 
-st.title("Dashboard")
+st.title("Earthquake Dashboard")
+st.write("Explore earthquake records, statistics and patterns")
+st.divider()
+
 conn = connect_database()
 df = get_all_records(conn)
 conn.close()
@@ -34,16 +37,17 @@ if df.empty:
 
 # headline numbers
 c1, c2, c3 = st.columns(3)
-c1.metric("Rows", len(df))
+c1.metric("Total Records", len(df))
 c2.metric(f"Average {value}", round(df[value].mean(), 2))
 c3.metric(f"Highest {value}", df[value].max())
 
 # charts
+st.subheader("Earthquake Analysis")
 left, right = st.columns(2)
-left.subheader(f"Rows per {category}")
+left.subheader(f"Number of records by {category}")
 left.bar_chart(df[category].value_counts())
-right.subheader(f"Average {value} per {category}")
+right.subheader(f"Average {value} by {category}")
 right.bar_chart(df.groupby(category)[value].mean())
-
-st.subheader(f"Every row: {value}")
+st.divider()
+st.subheader(f"Overview of {value}")
 st.line_chart(df[value].reset_index(drop=True))

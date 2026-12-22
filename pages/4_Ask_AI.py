@@ -26,8 +26,10 @@ def find_api_key():
         return None
 
 
-st.title("Ask AI about your data")
+st.title("Earthquake AI Assistant")
+st.write("Ask questions about the earthquake dataset")
 st.caption(f"Provider: {AI_PROVIDER}")
+st.divider()
 
 api_key = find_api_key()
 if not api_key:
@@ -50,10 +52,11 @@ if "chat" not in st.session_state:
     st.session_state["chat"] = []
 
 for message in st.session_state["chat"]:
+    st.subheader("Conversation")
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
-question = st.chat_input("Ask a question about the data")
+question = st.chat_input("Ask anything about the earthquake data")
 if question:
     with st.chat_message("user"):
         st.write(question)
