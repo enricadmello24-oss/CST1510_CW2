@@ -7,7 +7,7 @@ from app_model.session import require_login
 st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
 
-st.title("Earthquake Dashboard")
+st.title("🗺️ Earthquake Dashboard")
 st.write("Explore earthquake records, statistics and patterns")
 st.divider()
 
@@ -34,6 +34,21 @@ df = df[df[category].isin(chosen)].dropna(subset=[value])
 if df.empty:
     st.warning("No rows match these filters.")
     st.stop()
+
+st.subheader("Understanding the Visualisations")
+
+st.info(
+    f"The charts below explore earthquake records grouped by "
+    f"'{category}'. They also compare the selected numerical "
+    f"measurement, '{value}', across the selected groups."
+)
+
+st.info(
+    f"The first chart shows the number of records in each "
+    f"'{category}' group. The second compares the average "
+    f"'{value}' for those groups. The final chart shows the "
+    f"'{value}' measurements across the filtered records."
+)
 
 # headline numbers
 c1, c2, c3 = st.columns(3)

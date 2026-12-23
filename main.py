@@ -1,9 +1,47 @@
 import streamlit as st
-
+import base64
+from pathlib import Path
 from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+
+hero_path = Path("assets\Map_of_earthquakes_1900-.svg.webp")
+hero_image = base64.b64encode(hero_path.read_bytes()).decode()
+
+st.markdown(
+    f"""
+    <style>
+    .hero {{
+        background-image:
+            linear-gradient(90deg, rgba(3,15,35,0.95),
+            rgba(3,15,35,0.15)),
+            url("data:image/png;base64,{hero_image}");
+        background-size: cover;
+        background-position: center;
+        padding: 55px 40px;
+        min-height: 390px;
+        border-radius: 12px;
+    }}
+    .hero h1 {{
+        color: white;
+        font-size: 58px;
+        line-height: 1.1;
+    }}
+    .hero p {{
+        color: #e6efff;
+        font-size: 19px;
+    }}
+    </style>
+
+    <div class="hero">
+        <h1>Earthquake<br>Data Explorer</h1>
+        <p>Explore real-time earthquake data, view global<br>
+        patterns and discover insights.</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 st.set_page_config(page_title="Earthquake Data Explorer", layout="wide")
 init_session()
@@ -11,23 +49,21 @@ init_session()
 conn = connect_database()
 create_user_table(conn)
 
-st.title("Earthquake Data Explorer")
-st.write("Explore earthquake records, view data visualisations and ask AI questions about earthquake patterns")
 st.divider()
 
 if st.session_state["logged_in"]:
-    st.subheader("Welcome back to Earthquake Data Explorer!")
+    st.subheader("📍Welcome back to Earthquake Data Explorer!")
     st.success(f"You are logged in as {st.session_state['username']}.")
     st.write("Use the navigation menu on the left to explore the different features such as **Data**, **Dashboard**, **Manage** and **Ask AI**")
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.info("**Data**\n\nView and search earthquake records")
+        st.info("📶 **Data**\n\nView and search earthquake records")
     with col2:
-        st.info("**Dashboard**\n\nExplore earthquake charts and statistics")
+        st.info("📊 **Dashboard**\n\nExplore earthquake charts and statistics")
     with col3:
-        st.info("**Manage**\n\nAdd, edit and delete earthquake records")
+        st.info("⚙️ **Manage**\n\nAdd, edit and delete earthquake records")
     with col4:
-        st.info("**Ask AI**\n\nAsk questions about earthquake data")
+        st.info("🤖 **Ask AI**\n\nAsk questions about earthquake data")
 
     st.divider()
 

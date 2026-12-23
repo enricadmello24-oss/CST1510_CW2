@@ -26,7 +26,7 @@ def find_api_key():
         return None
 
 
-st.title("Earthquake AI Assistant")
+st.title("👾 Earthquake AI Assistant")
 st.write(
     "Ask questions about earthquake magnitudes, locations, "
     "depth, significance and patterns in the dataset"

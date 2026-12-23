@@ -2,19 +2,46 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
+from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record, count_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Manage", layout="wide")
 require_login()
 
-st.title("Manage Earthquake Records")
+st.title("🗂️ Manage Earthquake Records")
 st.write("Add, edit or delete earthquake records.")
 st.divider()
 
 conn = connect_database()
 
 df = get_all_records(conn)
+# Record overview
+c1, c2 = st.columns(2)
+c1.metric("Total Records", count_records(conn))
+c2.metric("Available Columns", len(get_columns(conn)))
+
+st.divider()
+
+# Recently added records
+st.subheader("Recently Added Records")
+recent = df.sort_values("row_id", ascending=False).head(5)
+st.dataframe(recent, hide_index=True, use_container_width=True)
+
+st.divider()
+
+# View record details
+st.subheader("View Record Details")
+
+selected_id = st.selectbox(
+    "Select a record ID",
+    df["row_id"].tolist(),
+    key="view_id"
+)
+
+selected_record = df[df["row_id"] == selected_id]
+st.dataframe(selected_record, hide_index=True, use_container_width=True)
+
+st.divider()
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()

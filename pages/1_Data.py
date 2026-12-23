@@ -7,8 +7,16 @@ from app_model.session import require_login
 st.set_page_config(page_title="Data", layout="wide")
 require_login()
 
-st.title("Earthquake Records")
+st.title("🌍 Earthquake Records")
 st.write("Search, sort and explore earthquake records.")
+st.info(
+    "Earthquakes occur when energy is released within the Earth's crust. "
+    "This dataset contains information about recorded earthquakes, "
+    "including their location, magnitude, depth and significance. "
+    "Use the filters below to explore individual records and understand "
+    "the information collected."
+)
+
 st.divider()
 conn = connect_database()
 
