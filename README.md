@@ -133,4 +133,5 @@ Built for CST1510 – Middlesex University
 - **Data**: Earthquake data API used in the project.
 - **Libraries**: Streamlit, Pandas, bcrypt and OpenAI Python library.
 - **AI**: Groq API for the AI assistant.
+- **Streamlit documentation**: Used as a reference for understanding Streamlit components, layouts and theme customisation.
 - **Generative AI**: ChatGPT was used for code clarification, reviewing code, suggesting improvements, and helping with sentence structure and wording.
