@@ -44,10 +44,14 @@ c3.metric(f"Highest {value}", df[value].max())
 # charts
 st.subheader("Earthquake Analysis")
 left, right = st.columns(2)
-left.subheader(f"Number of records by {category}")
-left.bar_chart(df[category].value_counts())
-right.subheader(f"Average {value} by {category}")
-right.bar_chart(df.groupby(category)[value].mean())
+with left:
+    with st.container(border=True):
+        st.subheader(f"Number of records by {category}")
+        st.bar_chart(df[category].value_counts())
+with right:
+    with st.container(border=True):
+        st.subheader(f"Average {value} by {category}")
+        st.bar_chart(df.groupby(category)[value].mean())
 st.divider()
 st.subheader(f"Overview of {value}")
 st.line_chart(df[value].reset_index(drop=True))

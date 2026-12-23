@@ -27,8 +27,10 @@ def find_api_key():
 
 
 st.title("Earthquake AI Assistant")
-st.write("Ask questions about the earthquake dataset")
-st.caption(f"Provider: {AI_PROVIDER}")
+st.write(
+    "Ask questions about earthquake magnitudes, locations, "
+    "depth, significance and patterns in the dataset"
+)
 st.divider()
 
 api_key = find_api_key()
@@ -50,6 +52,12 @@ if df.empty:
 
 if "chat" not in st.session_state:
     st.session_state["chat"] = []
+
+if not st.session_state["chat"]:
+    st.info(
+        "👋 Hello! Welcome to Earthquake AI Assistant!\n\n"
+        "I'm here to help you explore earthquake data "
+    )
 
 for message in st.session_state["chat"]:
     st.subheader("Conversation")
