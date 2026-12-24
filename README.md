@@ -29,8 +29,8 @@ The application uses earthquake data collected through an API. The data is store
 | SQLite | Database |
 | Pandas | Data handling |
 | bcrypt | Password hashing |
-| Groq API | AI assistant |
-| OpenAI Python library | AI API connection |
+| Groq API | Provides the AI assistant |
+| OpenAI Python library | Connects to the Groq API |
 
 ## Getting Started
 
@@ -74,6 +74,7 @@ streamlit run main.py
 
 The AI assistant requires a Groq API key.
 
+- Open the `.streamlit` folder.
 - Create a new file named secrets.toml.
 - Add your API key:
   
@@ -111,6 +112,7 @@ CST1510_CW2/
 ├── .streamlit/
 │   └── secrets.toml.example
 ├── main.py
+├── fetch_data.py
 ├── load_data.py
 ├── requirements.txt
 └── README.md
@@ -130,7 +132,7 @@ Built for CST1510 – Middlesex University
 
 ## Acknowledgements
 
-- **Data**: Earthquake data API used in the project.
+- **Data**: USGS Earthquake API – used as the source of earthquake records.
 - **Libraries**: Streamlit, Pandas, bcrypt and OpenAI Python library.
 - **AI**: Groq API for the AI assistant.
 - **Streamlit documentation**: Used as a reference for understanding Streamlit components, layouts and theme customisation.
