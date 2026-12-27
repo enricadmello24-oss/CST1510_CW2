@@ -9,6 +9,25 @@ import pandas as pd
 
 TABLE = "records"
 
+class EarthquakeRecords:
+
+    def __init__(self, conn):
+        self.conn = conn
+
+    def get_all_records(conn):
+        """Every row, as a table, with a row_id column at the front."""
+        return pd.read_sql(f"SELECT rowid AS row_id, * FROM {TABLE}", conn)
+    
+    def count_records(conn):
+        cur = conn.cursor()
+        cur.execute(f"SELECT COUNT(*) FROM {TABLE}")
+        return cur.fetchone()[0]
+    
+    def search_records(conn, column, text):
+        """Rows where a column contains some text."""
+        _check_column(conn, column)
+        sql = f"SELECT rowid AS row_id, * FROM {TABLE} WHERE {column} LIKE ?"
+        return pd.read_sql(sql, conn, params=(f"%{text}%",))
 
 def load_csv(conn, csv_path):
     """Copy a CSV file into the records table (replacing what was there). Returns the number of rows."""
@@ -23,29 +42,10 @@ def get_columns(conn):
     cur.execute(f"SELECT * FROM {TABLE} LIMIT 0")
     return [column[0] for column in cur.description]
 
-
-def get_all_records(conn):
-    """Every row, as a table, with a row_id column at the front."""
-    return pd.read_sql(f"SELECT rowid AS row_id, * FROM {TABLE}", conn)
-
-
-def count_records(conn):
-    cur = conn.cursor()
-    cur.execute(f"SELECT COUNT(*) FROM {TABLE}")
-    return cur.fetchone()[0]
-
-
 def _check_column(conn, column):
     """A ? can protect a value but not a column NAME, so names are checked against the real list."""
     if column not in get_columns(conn):
         raise ValueError(f"Unknown column: {column}")
-
-
-def search_records(conn, column, text):
-    """Rows where a column contains some text."""
-    _check_column(conn, column)
-    sql = f"SELECT rowid AS row_id, * FROM {TABLE} WHERE {column} LIKE ?"
-    return pd.read_sql(sql, conn, params=(f"%{text}%",))
 
 
 def add_record(conn, values):

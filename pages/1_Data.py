@@ -1,7 +1,7 @@
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import count_records, get_all_records, get_columns, search_records
+from app_model.records import EarthquakeRecords, get_columns
 from app_model.session import require_login
 
 st.set_page_config(page_title="Data", layout="wide")
@@ -19,9 +19,9 @@ st.info(
 
 st.divider()
 conn = connect_database()
-
+records = EarthquakeRecords(conn)
 try:
-    df = get_all_records(conn)
+    df = records.get_all_records()
 except Exception:          # the records table does not exist yet
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
@@ -32,7 +32,7 @@ left, right = st.columns([1, 2])
 search_column = left.selectbox("Search in column", get_columns(conn))
 search_text = right.text_input("Contains")
 if search_text:
-    df = search_records(conn, search_column, search_text)
+    df = records.search_records(search_column, search_text)
 
 # sort
 st.subheader("Sort Records")
@@ -42,6 +42,6 @@ df = df.sort_values(sort_column, ascending=not largest_first)
 
 st.divider()
 st.subheader("Earthquake Data")
-st.caption(f"Showing {len(df)} of {count_records(conn)} records")
+st.caption(f"Showing {len(df)} of {records.count_records()} records")
 st.dataframe(df, hide_index=True, use_container_width=True)
 conn.close()
