@@ -8,7 +8,7 @@ import streamlit as st
 
 from app_model.ai import AI_PROVIDER, ask_ai
 from app_model.db import connect_database
-from app_model.records import get_all_records
+from app_model.records import EarthquakeRecords
 from app_model.session import require_login
 
 st.set_page_config(page_title="Ask AI", layout="wide")
@@ -44,7 +44,8 @@ if not api_key:
     st.stop()
 
 conn = connect_database()
-df = get_all_records(conn)
+records = EarthquakeRecords(conn)
+df = records.get_all_records()
 conn.close()
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` first.")
