@@ -5,11 +5,12 @@ from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+from app_model.records import EarthquakeRecords, load_csv
 
 st.set_page_config(page_title="Earthquake Data Explorer", layout="wide")
 
 hero_path = Path(__file__).parent / "assets" / "Map_of_earthquakes_1900-.svg.webp"
-hero_image = hero_image = base64.b64encode(hero_path.read_bytes()).decode() if hero_path.exists() else ""
+hero_image = base64.b64encode(hero_path.read_bytes()).decode() if hero_path.exists() else ""
 
 st.markdown(
     f"""
@@ -49,6 +50,22 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+csv_file = Path(__file__).parent / "DATA" / "raw.csv"
+
+cur = conn.cursor()
+cur.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+)
+records_table_exists = cur.fetchone() is not None
+
+if not records_table_exists and csv_file.exists():
+    load_csv(conn, csv_file)
+
+elif records_table_exists:
+    records = EarthquakeRecords(conn)
+    if records.count_records() == 0 and csv_file.exists():
+        load_csv(conn, csv_file)
 
 st.divider()
 
