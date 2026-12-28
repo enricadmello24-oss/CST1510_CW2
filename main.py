@@ -6,8 +6,10 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
-hero_path = Path("assets\Map_of_earthquakes_1900-.svg.webp")
-hero_image = base64.b64encode(hero_path.read_bytes()).decode()
+st.set_page_config(page_title="Earthquake Data Explorer", layout="wide")
+
+hero_path = Path(__file__).parent / "assets" / "Map_of_earthquakes_1900-.svg.webp"
+hero_image = hero_image = base64.b64encode(hero_path.read_bytes()).decode() if hero_path.exists() else ""
 
 st.markdown(
     f"""
@@ -43,7 +45,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.set_page_config(page_title="Earthquake Data Explorer", layout="wide")
 init_session()
 
 conn = connect_database()
