@@ -14,20 +14,20 @@ class EarthquakeRecords:
     def __init__(self, conn):
         self.conn = conn
 
-    def get_all_records(conn):
+    def get_all_records(self):
         """Every row, as a table, with a row_id column at the front."""
-        return pd.read_sql(f"SELECT rowid AS row_id, * FROM {TABLE}", conn)
+        return pd.read_sql(f"SELECT rowid AS row_id, * FROM {TABLE}", self.conn)
     
-    def count_records(conn):
-        cur = conn.cursor()
+    def count_records(self):
+        cur = self.conn.cursor()
         cur.execute(f"SELECT COUNT(*) FROM {TABLE}")
         return cur.fetchone()[0]
     
-    def search_records(conn, column, text):
+    def search_records(self, column, text):
         """Rows where a column contains some text."""
-        _check_column(conn, column)
+        _check_column(self.conn, column)
         sql = f"SELECT rowid AS row_id, * FROM {TABLE} WHERE {column} LIKE ?"
-        return pd.read_sql(sql, conn, params=(f"%{text}%",))
+        return pd.read_sql(sql, self.conn, params=(f"%{text}%",))
 
 def load_csv(conn, csv_path):
     """Copy a CSV file into the records table (replacing what was there). Returns the number of rows."""

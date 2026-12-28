@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record, count_records
+from app_model.records import add_record, delete_record, EarthquakeRecords, get_columns, update_record, count_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Manage", layout="wide")
@@ -14,7 +14,8 @@ st.divider()
 
 conn = connect_database()
 
-df = get_all_records(conn)
+records = EarthquakeRecords(conn)
+df = records.get_all_records()
 # Record overview
 c1, c2 = st.columns(2)
 c1.metric("Total Records", count_records(conn))

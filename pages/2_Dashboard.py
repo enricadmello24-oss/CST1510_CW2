@@ -1,7 +1,7 @@
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import get_all_records
+from app_model.records import EarthquakeRecords
 from app_model.session import require_login
 
 st.set_page_config(page_title="Dashboard", layout="wide")
@@ -12,7 +12,8 @@ st.write("Explore earthquake records, statistics and patterns")
 st.divider()
 
 conn = connect_database()
-df = get_all_records(conn)
+records = EarthquakeRecords(conn)
+df = records.get_all_records()
 conn.close()
 
 if df.empty:
