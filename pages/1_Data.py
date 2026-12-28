@@ -22,7 +22,11 @@ conn = connect_database()
 records = EarthquakeRecords(conn)
 try:
     df = records.get_all_records()
-except Exception:          # the records table does not exist yet
+except Exception as e:
+    st.error(f"Database error: {e}")
+    st.stop()
+
+if df.empty:
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
 
