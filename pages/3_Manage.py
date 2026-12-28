@@ -16,9 +16,14 @@ conn = connect_database()
 
 records = EarthquakeRecords(conn)
 df = records.get_all_records()
+
+if df.empty:
+    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
+    conn.close()
+    st.stop()
 # Record overview
 c1, c2 = st.columns(2)
-c1.metric("Total Records", records.count_records(conn))
+c1.metric("Total Records", records.count_records())
 c2.metric("Available Columns", len(get_columns(conn)))
 
 st.divider()
@@ -41,11 +46,6 @@ selected_id = st.selectbox(
 
 selected_record = df[df["row_id"] == selected_id]
 st.dataframe(selected_record, hide_index=True, use_container_width=True)
-
-st.divider()
-if df.empty:
-    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
-    st.stop()
 
 columns = get_columns(conn)
 is_number = {c: pd.api.types.is_numeric_dtype(df[c]) for c in columns}
